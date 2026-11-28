@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Be_Vietnam_Pro } from 'next/font/google';
 import { COMPANY } from '@inchem/shared';
 import { SITE_URL } from '@/lib/env';
@@ -19,6 +20,9 @@ const fontSans = Be_Vietnam_Pro({
   variable: '--font-sans',
   display: 'swap',
 });
+
+/** Google Tag Manager container ID. */
+const GTM_ID = 'GTM-T7BX3P8S';
 
 const SITE_DESCRIPTION =
   'Minh Hiền - Sơn PU, NC, UV, sơn hệ nước cao cấp cho nội thất gỗ. Tư vấn phối màu, báo giá nhanh.';
@@ -88,6 +92,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="google-site-verification" content="fnA0ybGgXxwMPp7Q2_90oq9Zq6Ui-UftFEFtk4JaJtY" />
       </head>
       <body className="flex min-h-screen flex-col bg-surface font-sans antialiased">
+        {/* Google Tag Manager — khởi tạo dataLayer trước, rồi mới nạp gtm.js */}
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="gtm-loader"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
