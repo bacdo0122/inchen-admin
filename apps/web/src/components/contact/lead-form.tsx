@@ -30,7 +30,10 @@ export function LeadForm() {
     startTransition(async () => {
       const res = await submitLead(values);
       setResult(res);
-      if (res.ok) reset();
+      if (res.ok) {
+        reset();
+        window.dataLayer?.push({ event: 'submit_contact_form' });
+      }
     });
   };
 
